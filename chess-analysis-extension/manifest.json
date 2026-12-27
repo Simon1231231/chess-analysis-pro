@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Chess Analysis Pro",
+  "version": "1.1.1",
+  "description": "Professional chess analysis extension with Stockfish 19 integration for Chess.com and Lichess",
+  "permissions": [
+    "storage",
+    "nativeMessaging"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Chess Analysis Pro",
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.chess.com/*",
+        "https://lichess.org/*",
+        "https://chess.com/*"
+      ],
+      "js": [
+        "config/default-settings.js",
+        "config/user-persistence.js",
+        "chesslogic/chess.js",
+        "chesslogic/openings.js",
+        "chesslogic/board-state.js",
+        "detect/position-reconstructor.js",
+        "detect/board-detector.js",
+        "event-handlers/position-event-handler.js",
+        "eval/arrow-renderer.js",
+        "ui/panels/analysis-panel.js",
+        "content/content.js"
+      ],
+      "css": [
+        "background/styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "minimum_chrome_version": "110",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtPtQfZTfMEEtDaT6hlWI0nYXPaCSYE+uizFmPk+/6dkid8p/xOdvy9yfLg4qRa+1rGME/i3MwhRKm6e9rOsN52SxJXc4fNMXc4SbvtjrUcP4PY/yVu4S9E79jHaRrt5lOVbmcv98RCvkUcqnp17j/ALwX7krjD421em6d8KYxVm6xUbeRUl4WtQwwurwp01+liJoofyRfWrsizaaACk+SSRTYN6+YU3Cl28o/FVu4LPlS8BL3RvQtOlfyXVPtunE+CTGKCnq1WhZ7+LG3r8UL9F1ZpUdkMZZqgNU/Af4SeyqPfleGj7axzY6S5AKKoxvTOZaxcD0gPRmSk4Eb0ZPUwIDAQAB"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "com.chessanalysis.stockfish",
+  "description": "Stockfish 19 UCI engine for Chess Analysis Extension",
+  "path": "native-messenger.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://kkpbnjoeogfijjaoeaalbcflhclcgdgm/"
+  ]
+}

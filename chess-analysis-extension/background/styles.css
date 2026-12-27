@@ -1,0 +1,236 @@
+/* Chess Analysis Pro - Background Styles */
+
+/* Overlay styling for content scripts */
+.chess-analysis-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.chess-analysis-eval-bar {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 24px;
+  background: rgba(0, 0, 0, 0.85);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.chess-analysis-eval-bar__progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  transition: width 0.3s ease;
+}
+
+.chess-analysis-eval-bar__value {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.chess-analysis-eval-bar__mate {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #ef4444;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.chess-analysis-arrow {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.chess-analysis-arrows-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 9998;
+  overflow: visible;
+}
+
+/* Panels styling */
+.chess-analysis-panel {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid #475569;
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 280px;
+  max-height: 80vh;
+  overflow-y: auto;
+  color: #eaeaea;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  z-index: 10001;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.chess-analysis-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #374151;
+}
+
+.chess-analysis-panel__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4fc3f7;
+}
+
+.chess-analysis-panel__close {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.chess-analysis-panel__close:hover {
+  color: #f43f5e;
+}
+
+.chess-analysis-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 12px;
+}
+
+.chess-analysis-stat__label {
+  color: #9ca3af;
+}
+
+.chess-analysis-stat__value {
+  color: #4fc3f7;
+  font-weight: bold;
+}
+
+.chess-analysis-progress-bar {
+  height: 6px;
+  background: #1e293b;
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.chess-analysis-progress-bar__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  border-radius: 3px;
+  transition: width 0.2s ease;
+}
+
+/* Toast notifications */
+.chess-analysis-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(30, 41, 59, 0.98);
+  border-left: 4px solid #3b82f6;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  z-index: 10002;
+  font-size: 13px;
+  animation: chessAnalysisSlideIn 0.3s ease;
+}
+
+.chess-analysis-toast__error {
+  border-color: #f87171 !important;
+}
+
+.chess-analysis-toast__success {
+  border-color: #4ade80 !important;
+}
+
+@keyframes chessAnalysisSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* Status indicator */
+.chess-analysis-status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.chess-analysis-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.chess-analysis-status-idle .chess-analysis-status-dot { background: #9ca3af; }
+.chess-analysis-status-processing .chess-analysis-status-dot { background: #fbbf24; }
+.chess-analysis-status-complete .chess-analysis-status-dot { background: #22c55e; }
+
+/* Position the original evaluation bar within the draggable panel. */
+#chess-analysis-overlay {
+  box-sizing: border-box;
+  width: min(328px, 96vw);
+  min-width: 0;
+  line-height: 1.45;
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#chess-analysis-overlay[hidden], #chess-analysis-overlay [hidden] { display: none !important; }
+#chess-analysis-overlay .chess-analysis-panel__header { cursor: move; user-select: none; touch-action: none; }
+#chess-analysis-overlay .chess-analysis-eval-bar {
+  position: relative; bottom: auto; width: 100%; margin-top: 8px; background: #0f172a;
+}
+#chess-analysis-overlay .chess-analysis-eval-bar__value { white-space: nowrap; text-shadow: 0 1px 3px #000; }
+#chess-analysis-overlay .chess-analysis-stat { align-items: baseline; }
+#chess-analysis-overlay .chess-analysis-stat__value { min-width: 42px; }
+#chess-analysis-overlay .best .chess-analysis-variation { font-weight: 700; }
+#chess-analysis-overlay .chess-analysis-opening { font-weight: 600; }
+#chess-analysis-overlay .chess-analysis-opening:not(:empty) { margin-bottom: 5px; }
+#chess-analysis-overlay .chess-analysis-stat__label, #chess-analysis-overlay .chess-analysis-position { font-size: 11px; }
+#chess-analysis-overlay .chess-analysis-position { margin-top: 8px; }
+#chess-analysis-overlay summary { cursor: pointer; }
+#chess-analysis-overlay .chess-analysis-warning { color: #fbbf24; font-size: 12px; }
+#chess-analysis-overlay .chess-analysis-fen {
+  box-sizing: border-box; width: 100%; margin-top: 5px; padding: 5px;
+  border: 1px solid #64748b; background: #0f172a; color: white; font: 12px monospace;
+}
+#chess-analysis-overlay .chess-analysis-apply {
+  background: #2563eb; color: #fff; padding: 5px 9px; border-radius: 6px; border: 0; cursor: pointer; margin-top: 6px;
+}
+#chess-analysis-overlay.light { background: #f8fafc; color: #0f172a; }
+#chess-analysis-overlay.light :is(.chess-analysis-stat__value,.chess-analysis-panel__title,.chess-analysis-panel__close) {color: #0369a1;}
+#chess-analysis-overlay.light .chess-analysis-stat__label { color: #475569; }
+#chess-analysis-overlay.light .chess-analysis-warning { color: #92400e; }
+#chess-analysis-overlay .chess-analysis-turn button { margin-right: 5px; }

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Analysis Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="popup-header">
+    <h1 class="popup-title">🏁 Chess Analysis Pro</h1>
+    <span id="version" class="popup-version">v1.1.1</span>
+  </header>
+
+  <!-- Settings Toggle -->
+  <button id="settingsToggle" class="btn-settings" title="About and settings" aria-label="About and settings">⚙️</button>
+
+  <!-- Status Panel -->
+  <div id="statusPanel" class="panel status-panel">
+    <div class="status-indicator idle" id="statusIndicator">● Idle</div>
+    <p id="statusText" class="status-text">Ready</p>
+    <button id="enabledToggle" class="btn-primary">Pause analysis</button>
+    <button id="restartBtn" class="btn-secondary">Restart engine</button>
+  </div>
+
+  <!-- Search Settings -->
+  <div id="searchPanel" class="panel settings">
+    <h2 class="panel-title">Search Depth</h2>
+    
+    <label for="depthRange" class="form-label">
+      Depth: <span id="depthValue">15</span> (0 = continuous)
+    </label>
+    <input 
+      type="range" 
+      id="depthRange" 
+      min="0" 
+      max="40" 
+      value="15"
+      class="slider"
+    >
+
+    <div class="form-group">
+      <label for="threadsRange">Threads: <span id="threadsValue">10</span></label>
+      <input type="range" id="threadsRange" min="1" max="32" value="10" class="slider">
+    </div>
+
+    <div class="form-group">
+      <label for="hashRange">Hash Size: <span id="hashValue">512</span> MB</label>
+      <input type="range" id="hashRange" min="64" max="1024" value="512" step="64" class="slider">
+    </div>
+
+    <div class="form-group">
+      <label for="multiPVRange">Candidate lines: <span id="multiPVValue">1</span></label>
+      <input type="range" id="multiPVRange" min="1" max="5" value="1" class="slider">
+      <label for="pvMovesRange">Moves per line: <span id="pvMovesValue">6</span> plies</label>
+      <input type="range" id="pvMovesRange" min="1" max="12" value="6" class="slider">
+    </div>
+
+    <!-- Presets -->
+    <div class="form-group">
+      <h3>Presets</h3>
+      <div class="preset-buttons">
+        <button data-preset="quickCheck" class="preset-btn">Quick (5)</button>
+        <button data-preset="fast" class="preset-btn">Fast</button>
+        <button data-preset="balanced" class="preset-btn">Balanced</button>
+        <button data-preset="highQuality" class="preset-btn">Deep</button>
+        <button data-preset="maximum" class="preset-btn">Max</button>
+      </div>
+    </div>
+
+    <!-- UI Toggles -->
+    <div class="form-group">
+      <label class="checkbox-label"><input type="checkbox" id="openingToggle">Identify openings</label>
+    </div>
+    <div class="form-group">
+      <label class="checkbox-label"><input type="checkbox" id="panelToggle">Show analysis panel</label>
+    </div>
+    <div class="form-group">
+      <label class="checkbox-label">
+        <input type="checkbox" id="arrowsToggle" checked>
+        Show Candidate Arrows
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label class="checkbox-label">
+        <input type="checkbox" id="bestMoveToggle" checked>
+        Highlight Best Move
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label class="checkbox-label">
+        <input type="checkbox" id="progressToggle" checked>
+        Show Search Progress
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label class="checkbox-label">
+        <input type="checkbox" id="evalBarToggle" checked>
+        Show Evaluation Bar
+      </label>
+    </div>
+
+    <!-- Theme Toggle -->
+    <div class="form-group">
+      <h3>Appearance</h3>
+      <select id="themeSelect" class="form-select">
+        <option value="dark" selected>Dark Theme</option>
+        <option value="light">Light Theme</option>
+        <option value="auto">System Default</option>
+      </select>
+    </div>
+
+    <!-- Restore defaults -->
+    <div class="form-group">
+      <button id="clearCacheBtn" class="btn-secondary small">Restore defaults</button>
+    </div>
+
+    <!-- Actions -->
+    <div class="panel-actions">
+      <button id="saveSettingsBtn" class="btn-primary full-width">💾 Save & Close</button>
+    </div>
+  </div>
+
+  <!-- Info Panel (shown on first launch) -->
+  <div id="infoPanel" class="panel info-panel hidden">
+    <h2>Welcome to Chess Analysis Pro!</h2>
+    <p>This extension provides deep chess analysis powered by Stockfish.</p>
+    
+    <h3>Features:</h3>
+    <ul>
+      <li>Real-time board detection on Chess.com & Lichess</li>
+      <li>Deep engine evaluation (continuous at Max)</li>
+      <li>Candidate move arrows with highlighting</li>
+      <li>Evaluation bar with mate/centipawn display</li>
+      <li>User-persistent settings</li>
+    </ul>
+
+    <p><strong>Note:</strong> Run install.bat once. Use analysis only where engine assistance is permitted.</p>
+
+    <div class="info-actions">
+      <a href="https://stockfishchess.org/" target="_blank" class="btn-primary">Stockfish</a>
+      <button id="closeInfoBtn" class="btn-secondary">OK, I understand</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="popup-footer">
+    <span>By <strong>Chess Analysis Pro contributors</strong></span>
+
+    <a href="https://www.chess.com/analysis" target="_blank" class="link">Chess.com</a> • 
+    <a href="https://lichess.org/analysis" target="_blank" class="link">Lichess</a>
+  </footer>
+
+  <script src="../config/default-settings.js"></script>
+  <script src="../config/user-persistence.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
